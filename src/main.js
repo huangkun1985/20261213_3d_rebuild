@@ -895,7 +895,8 @@ function init() {
         break
       case 'about':
         html =
-          '<strong>太子唐樓</strong><p>廣東道 1168–1174 號<br>按照 28Hse #4095213 的空置現況重建。</p>' +
+          (__GALLERY__ ? '<strong>太子唐樓</strong><p>兩房一廳 · 室內設計模擬</p>' :
+          '<strong>太子唐樓</strong><p>廣東道 1168–1174 號<br>按照 28Hse #4095213 的空置現況重建。</p>') +
           row('放盤實用面積', '379 平方呎') +
           row('推算外牆中心線', '5.08 × 6.93 m') +
           row('推算樓底', '2.79 m') +
@@ -904,7 +905,7 @@ function init() {
             '約 ' + rooms.reduce((a, [, x, X, z, Z]) => a + (X - x) * (Z - z), 0).toFixed(2) + ' m²',
           ) +
           '<p>客廳、睡房 A 和浴室有原相參考。暫將相片 03 放在側窗房。廚房連接玄關和浴室，這段動線、第二房及管線均為推算。方位依客廳西南向估算。全部尺寸未經現場測量。</p><small>材質來源 · Poly Haven / Wooden Floor 01、Dirty Tiles（CC0）<br>圖示 · Lucide　圖形 · Three.js / N8AO</small>' +
-          btn('photo', 'Images', '查看原相', '', 'wide soft')
+          (__GALLERY__ ? '' : btn('photo', 'Images', '查看原相', '', 'wide soft'))
         break
     }
     h.innerHTML =
@@ -924,6 +925,7 @@ function init() {
     sync()
   }
   function openPanel(k) {
+    if (__GALLERY__ && k === 'photo') return
     if (k === drawer) {
       closePanel()
       return
@@ -956,7 +958,7 @@ function init() {
     ['feeds', 'PlugZap', '水電系統'],
     ['section', 'Scissors', '模型剖面'],
     ['measure', 'Ruler', '空間量度'],
-    ['photo', 'Images', '原相比對'],
+    ...(__GALLERY__ ? [] : [['photo', 'Images', '原相比對']]),
   ])
   buttons('#modes', [
     ['iso', 'Box', '全屋 45°'],
@@ -1437,7 +1439,8 @@ function init() {
   })
   quality(iw < 700 ? 1 : 2)
   if (location.hash !== '#original') document.querySelector('[data-step="11"]').click()
-  resetMode('walk', 0)
+  const entry = Number(new URLSearchParams(location.search).get('room'))
+  resetMode('walk', Number.isInteger(entry) && entry >= 0 && entry < 5 ? entry : 0)
   loop(performance.now())
   $('#loading').remove()
 }

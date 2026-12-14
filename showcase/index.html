@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#28241e">
+<meta name="description" content="午光，香港太子一個 379 平方呎兩房唐樓的室內設計。瀏覽五個空間、裝修延時短片及 3D 互動漫遊。">
+<title>午光　太子唐樓</title>
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<main>
+<div id="scene">
+  <img id="still" fetchpriority="high" alt="客廳的亞麻沙發、茶几與窗邊長櫈" src="../renders/Salon-preview.jpg">
+  <img id="next" alt="" aria-hidden="true">
+</div>
+<div class="shade"></div>
+<header>
+  <button id="about" aria-label="午光，項目資料" aria-haspopup="dialog">
+    <svg viewBox="0 0 46 46" class="mark" aria-hidden="true"><path d="M3 41V22a20 20 0 0 1 40 0v19ZM3 27h40M3 32h40M3 37h40M11 27a12 12 0 1 1 24 0M23 2v25M3 22h8M35 22h8"/></svg>
+    <strong>午光</strong><span>太子唐樓<small>379 平方呎　兩房一廳</small></span>
+  </button>
+  <nav aria-label="探索單位">
+    <button id="film" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8.4 15.5 12 10 15.6Z" fill="currentColor"/></svg>裝修短片</button>
+    <a id="tour" href="../index.html"><svg viewBox="0 0 24 24"><path d="m12 1 9.7 5.5v11L12 23l-9.7-5.5v-11ZM2.3 6.5 12 12l9.7-5.5M12 12v11"/></svg>3D 漫遊</a>
+  </nav>
+</header>
+<section id="gallery" aria-label="房間圖集">
+ <div class="copy" aria-live="polite" aria-atomic="true">
+   <h1 id="name">客廳</h1>
+   <p id="note">日光從窗邊長櫈延伸到亞麻沙發，照亮橡木地板。</p>
+ </div>
+ <div class="gallery-nav">
+   <div id="thumbs" role="group" aria-label="選擇空間"></div>
+   <div id="arrows">
+    <button id="prev" aria-label="上一個空間"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+    <button id="forward" aria-label="下一個空間"><svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+   </div>
+ </div>
+</section>
+<aside aria-label="單位平面示意圖">
+ <svg viewBox="-4 -4 208 282" id="map" aria-label="點選平面圖切換房間">
+   <g id="zones"></g>
+   <g class="walls">
+    <path d="M3 274H0V0H200V274H35 M98 0V53 M98 87V111 M98 146V214 M98 247V274 M98 104H200 M98 210H200 M38 205H98 M38 205V214 M38 246V274"/>
+    <path class="fine" d="M3 274V242A32 32 0 0 1 35 274 M98 53H132A34 34 0 0 1 98 87 M98 146H133A35 35 0 0 0 98 111 M38 246H70A32 32 0 0 0 38 214 M98 214l8 8-8 8 8 8-8 9 M9 3h75M116 3h68M197 125v57M197 224v32"/>
+   </g>
+ </svg>
+ <div id="tools">
+   <button id="info" title="項目資料" aria-label="項目資料" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6m0-10v.7" stroke-width="2"/></svg></button>
+   <button id="toggle-map" title="平面圖" aria-label="平面圖" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 2h20v20H2ZM12 2v6m0 4v10M12 10h10M2 16h6"/></svg></button>
+   <button id="expand" title="查看完整圖片" aria-label="查看完整圖片" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+ </div>
+</aside>
+<button id="back" hidden>返回圖集　×</button>
+</main>
+<dialog id="filmBox" aria-label="裝修延時短片">
+ <button class="close" aria-label="關閉短片">×</button>
+ <video controls playsinline preload="none" data-src="../video/Noon-ASMR-1080p.mp4"></video>
+</dialog>
+<dialog id="infoBox" aria-labelledby="project">
+ <button class="close" aria-label="關閉資料">×</button>
+ <h2 id="project">午光</h2>
+ <p>香港太子，一個 379 平方呎的唐樓單位。兩間睡房沿客廳一側排列，廚房與浴室都靠近玄關。</p>
+ <p>點選縮圖或平面圖可以換房間，亦可左右滑動。進入 3D 漫遊後，可開關燈具、操作水龍頭，或查看各個施工階段。</p>
+ <p>圖集、短片和漫遊展示的是設計模擬。尺寸按照片推算，浴室在短片中約闊 1.16 米，圖集與漫遊沿用早期的 1.51 米模型。管線只供示意。</p>
+ <a href="credits.txt" target="_blank" rel="noopener">素材與授權 ↗</a>
+</dialog>
+<script src="gallery.js"></script>
+</body></html>

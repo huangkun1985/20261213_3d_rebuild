@@ -1,5 +1,11 @@
 # 太子唐樓 · 互動住宅模型
 
+**[在 GitHub 瀏覽《午光》全屋圖集](./showcase/README.md)**　｜　[下載 1080p 影片](https://github.com/huangkun1985/20261213_3d_rebuild/raw/refs/heads/main/video/Noon-ASMR-1080p.mp4)
+
+[![午光・客廳](./renders/Salon-preview.jpg)](./showcase/README.md)
+
+下載專案後可開啟 `showcase/index.html`，點選平面圖或縮圖切換房間，再按「3D 漫遊」直接進入該房間。左右滑動或按方向鍵也可以換圖。
+
 用桌面 Chrome 或 Edge 直接開啟 [index.html](./index.html)。網頁內含模型、程式、四張參考圖、介面與材質，毋須安裝、上網或啟動本地服務。請開啟瀏覽器硬件加速。沒有 WebGL 2 時會顯示簡易平面圖。手機可透過私有網頁伺服器瀏覽同一檔案。檔案含實際地址及樓盤原圖，未公開部署。
 
 ## 午光 · 56 秒裝修延時

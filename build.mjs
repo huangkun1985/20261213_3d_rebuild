@@ -1,7 +1,20 @@
 import { build } from 'esbuild'
 import { readFileSync as read, writeFileSync as write } from 'node:fs'
+const gallery = process.argv.includes('--gallery')
+const destination = gallery ? 'output/pages/tour.html' : 'index.html'
 const { outputFiles } = await build({
   entryPoints: ['src/main.js'],
+  define: { __GALLERY__: JSON.stringify(gallery) },
+  plugins: gallery
+    ? [
+        {
+          name: 'omit-listing-images',
+          setup(builder) {
+            builder.onLoad({ filter: /\.webp$/i }, () => ({ contents: "export default ''", loader: 'js' }))
+          },
+        },
+      ]
+    : [],
   bundle: true,
   minify: true,
   write: false,
@@ -15,6 +28,7 @@ const { outputFiles } = await build({
   target: 'es2022',
 })
 const html = read('src/page.html', 'utf8')
+  .replace('廣東道 1168–1174 號', gallery ? '香港 · 太子' : '廣東道 1168–1174 號')
   .replace('/*STYLE*/', () =>
     (
       read('src/style.css', 'utf8') +
@@ -27,7 +41,7 @@ const credits = ['three/LICENSE', 'lucide/LICENSE', 'postprocessing/LICENSE.md',
   .map((p) => p + '\n' + read('node_modules/' + p, 'utf8'))
   .join('\n\n')
 write(
-  'index.html',
+  destination,
   html +
     '\n<!--\n' +
     (
@@ -39,4 +53,4 @@ write(
     ).replaceAll('--', '–') +
     '\n-->',
 )
-console.log('index.html', Math.round(html.length / 1024), 'KiB')
+console.log(destination, Math.round(html.length / 1024), 'KiB')
