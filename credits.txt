@@ -1,0 +1,126 @@
+午光 · 太子唐樓
+
+室內模型與插圖為 3D 設計模擬。
+材質　Poly Haven（CC0）
+字體　思源黑體香港版，展示頁使用字元子集 Noon HK。
+
+# 室內音效來源
+
+以下來源均以 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 公開，音訊以 MP3 內嵌在網頁中。
+
+| 檔案 | 來源 | 處理 |
+|---|---|---|
+| door1、door2、door3、door6 | Iwan Gabovitch（qubodup），[Door open, door close](https://opengameart.org/content/door-open-door-close) | FLAC 01、02、03、06 轉單聲道 44.1 kHz MP3，播放時按門窗類型變速 |
+| light_switch_turn_on、light_switch_turn_off | FunnyDude，[Light Switch Turn On And Off SFX](https://opengameart.org/content/light-switch-turn-on-and-off-sfx-0) | 使用原 MP3，播放時加入按掣共振和音高變化 |
+| flush、fill | Ranch9613，[The toilet starts flushing and then stops making a sound](https://commons.wikimedia.org/wiki/File:The_toilet_starts_flushing_and_then_stops_making_a_sound.webm) | 只取原片 0–4 秒沖水聲及 12–17.5 秒補水聲，濾除低頻、轉單聲道 44.1 kHz MP3。補水片段循環混合合成水聲 |
+| aircon | Joseph SARDIN，BigSoundBank [Air-conditioner #1471](https://bigsoundbank.com/air-conditioner-s1471.html) | 取 19–27.8 秒穩定運轉段，濾除低頻、調整音量、交叉淡化及變速循環 |
+| extractor | Joseph SARDIN，BigSoundBank [Ventilation #2](https://bigsoundbank.com/ventilation-2-s0174.html) | 取舊浴室抽氣扇 8–16.05 秒，濾除低頻、調整音量及交叉淡化循環 |
+| hood | Joseph SARDIN，BigSoundBank [Electric hood #2](https://bigsoundbank.com/electric-hood-2-s0062.html) | 取抽油煙機 2–9.4 秒，濾除低頻、調整音量及交叉淡化循環 |
+
+風機、壓縮機、家電運轉聲、浴室雙摺門滑軌與五金細節由 Web Audio 合成或疊加以上片段。這些聲音是場景模擬，非單位現場錄音。
+
+
+
+
+- [Owlish Media 的 Sound Effects Pack](https://opengameart.org/content/sound-effects-pack) 提供布料、水龍頭、陶器、木質敲擊及筆觸等錄音。存於 output/asmr/sound-effects-pack.zip。
+- [Kenney 的 50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) 提供書本、皮革及配件聲。存於 output/asmr/50-rpg-sound-effects.zip。
+- [Kenney 的 Impact Sounds](https://kenney.nl/assets/impact-sounds) 由 [Open Game SFX Index](https://github.com/Mcamento8/open-game-sfx-index/blob/main/SOURCES.md) 的 audio/impact-sounds 目錄取得。存於 output/asmr/impact.zip。
+- 上列室內音效 包含門、開關、空調、抽氣扇和抽油煙機等。
+
+以上素材均以 CC0 發布。施工聲為重新剪接、變速、疊加和空間處理的擬音，含程序生成的摩擦細節和短反射。沒有單位現場收音或配樂。
+
+
+© 2014-2025 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software
+components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed,
+modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created using
+the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
