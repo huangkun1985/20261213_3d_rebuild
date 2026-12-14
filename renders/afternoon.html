@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-HK">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#181714">
+<title>廣東道 · 午後客廳</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#181714;color:#f2ecdf;font:14px 'Microsoft JhengHei',system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100dvh}
+header,footer{display:flex;justify-content:space-between;align-items:center;padding:0 clamp(14px,3vw,52px);gap:12px}
+header{height:68px;border-bottom:1px solid #ffffff14}
+footer{height:55px;border-top:1px solid #ffffff14;color:#cdc7bc;font-size:13px}
+h1{font:400 19px Georgia,'PMingLiU',serif;letter-spacing:.13em;white-space:nowrap}
+small{font:11px Georgia,serif;letter-spacing:.18em;margin-left:1.5em;color:#c2ad89}
+button,a{color:inherit;background:transparent;border:0;font:inherit;text-decoration:none;cursor:pointer;padding:8px;letter-spacing:.05em}
+button:hover,a:hover{color:#e4c598}
+button[aria-pressed=true]{color:#e4c598;box-shadow:inset 0 -1px #c6a56e}
+nav{display:flex;align-items:center;gap:8px}
+main{position:relative;overflow:hidden;touch-action:none;cursor:zoom-in}
+main[data-zoom]{cursor:grab}
+main[data-zoom]:active{cursor:grabbing}
+img{position:absolute;top:0;left:0;transform-origin:0 0;pointer-events:none;user-select:none}
+span{letter-spacing:.08em}
+@media(max-width:700px){small,.wide{display:none}header{height:54px}h1{font-size:16px}footer{height:46px;font-size:11px}nav{gap:0}button{padding:6px}}
+</style>
+<header><h1>午後客廳<small>CANTON ROAD　 /　 HONG KONG</small></h1>
+<nav><button id="fit" aria-pressed="true">全圖</button><button id="pixel" aria-pressed="false">100%</button><a href="../output/studio/Canton-Road.png" download>原圖 ↓</a></nav></header>
+<main tabindex="0" aria-label="點按放大或復原，拖動看細節，鍵盤可用加減或 Esc">
+<img id="photo" width="3072" height="4096" alt="太子唐樓完工客廳的 CG 渲染。陽光穿過窗邊的樹葉，照在米白布梳化、木茶几和羊毛地毯上。" src="../output/studio/Canton-Road.png" draggable="false"></main>
+<footer><span>太子 · 廣東道<span class="wide">　 /　 室內設計模擬</span></span><span class="wide">點按放大　拖動查看　Esc 復原</span><span>3,072 × 4,096　·　16-bit PNG</span></footer>
+<script>
+const area=document.querySelector('main'),photo=document.getElementById('photo'),fit=document.getElementById('fit'),pixel=document.getElementById('pixel')
+let scale=1,x=0,y=0,base=1,drag=null
+function draw(){
+ const clamp=(p,span)=>span>=0?span/2:Math.min(0,Math.max(span,p))
+ x=clamp(x,area.clientWidth-3072*scale)
+ y=clamp(y,area.clientHeight-4096*scale)
+ photo.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')'
+ area.toggleAttribute('data-zoom',scale>base)
+ fit.setAttribute('aria-pressed',String(scale===base))
+ pixel.setAttribute('aria-pressed',String(Math.abs(scale*devicePixelRatio-1)<.001))
+}
+function reset(){
+ base=Math.min((area.clientWidth-16)/3072,(area.clientHeight-22)/4096)
+ scale=base
+ draw()
+}
+function zoom(s,u=area.clientWidth/2,v=area.clientHeight/2){
+ s=Math.min(4,Math.max(base,s))
+ x=u-(u-x)*s/scale
+ y=v-(v-y)*s/scale
+ scale=s
+ draw()
+}
+area.onpointerdown=e=>{
+ if(drag||e.button!==0)return
+ area.setPointerCapture(e.pointerId)
+ drag={id:e.pointerId,x,y,u:e.offsetX,v:e.offsetY}
+}
+area.onpointermove=e=>{
+ if(drag?.id!==e.pointerId)return
+ x=drag.x+e.offsetX-drag.u
+ y=drag.y+e.offsetY-drag.v
+ draw()
+}
+area.onpointerup=e=>{
+ if(drag?.id!==e.pointerId)return
+ if(Math.hypot(drag.u-e.offsetX,drag.v-e.offsetY)<5){
+  if(scale>base)reset()
+  else zoom(1/devicePixelRatio,e.offsetX,e.offsetY)
+ }
+ drag=null
+}
+area.onpointercancel=()=>drag=null
+area.onwheel=e=>{e.preventDefault();zoom(scale*Math.exp(-e.deltaY*.0015),e.offsetX,e.offsetY)}
+fit.onclick=reset
+pixel.onclick=()=>zoom(1/devicePixelRatio)
+window.onresize=reset
+window.onkeydown=e=>{
+ if(e.key==='Escape')reset()
+ if(['+','='].includes(e.key))zoom(scale*1.4)
+ if(e.key==='-')zoom(scale/1.4)
+}
+reset()
+</script>
+</html>

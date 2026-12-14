@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>太子唐樓 · 互動住宅模型</title><style>/*STYLE*/</style></head>
+<body>
+<canvas id="view" aria-label="可互動的全屋三維模型"></canvas>
+<svg id="dims"></svg><div id="labels"></div>
+<section id="studio">
+<div class="brand">
+<svg class="sigil" viewBox="0 0 50 56" fill="none" stroke="url(#gold)" stroke-linejoin="round" stroke-width="1.25">
+<path d="M3 53V8L25 2l22 6v45H3zm4-4V11l18-5 18 5v38H7zM7 18h36M25 6v43M7 34h18M7 19l6 6v3l-6 5m18-14-6 6v3l6 5M13 25h6v3h-6zM7 35l6 5v3l-6 5m18-13-6 5v3l6 5m-12-8h6v3h-6zm12-21 7 12v6l-7 11m18-29-7 12v6l7 11M32 31h4v6h-4z"/></svg>
+<div><strong>太子唐樓</strong><em>Prince Edward</em></div></div>
+<div class="folio"><div>廣東道 1168–1174 號</div><div class="specs"><b>379</b> 平方呎 <i></i> 兩房一浴</div></div>
+<nav id="rail"></nav>
+<button data-a="about" id="approx"><i data-i="Info"></i> 推算模型<span>項目資料</span></button>
+</section>
+<header><div id="daybar"></div><div id="tools"></div></header>
+<div id="modes"></div>
+<div id="flowBadge" hidden><button data-a="feeds" id="flowText"></button><button data-a="dismissFlow" title="隱藏走線" aria-label="隱藏走線">×</button></div>
+<div id="comparison"><div id="refFrame"><img alt="放盤原相"><span>原相</span></div><div id="modelFrame"><img alt=""><span>3D 重建</span></div></div>
+<div id="compass"><svg viewBox="0 0 68 68"><circle cx="34" cy="34" r="31" fill="#fff" fill-opacity=".8" stroke="#cfcec4"/><path d="M34 17 41 47 34 41 27 47Z" fill="#513729"/><path d="M34 17 34 41 27 47Z" fill="#ba9762"/><text x="34" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="#243e36">N</text></svg></div>
+<div id="zooms" class="surface"></div>
+<div id="help"></div><div id="toast" role="status"></div><div id="hover"></div>
+<div id="mini"><select aria-label="前往房間"></select><svg viewBox="-0.2 -0.2 5.36 7.21"></svg></div>
+<div id="joy"><div></div></div>
+<aside class="surface" id="panel"></aside>
+<button id="restore" class="surface" data-a="hide">顯示介面</button>
+<div id="loading"><div>太子唐樓</div><small>正在準備室內模型…</small></div>
+<script>/*APP*/</script></body></html>

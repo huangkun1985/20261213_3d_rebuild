@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-HK">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#181714">
+<title>廣東道 · 客廳全景 · 午光</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#181714;color:#f2ecdf;font:14px 'Microsoft JhengHei',system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100dvh}
+header,footer{display:flex;justify-content:space-between;align-items:center;padding:0 clamp(14px,3vw,52px);gap:12px}
+header{height:68px;border-bottom:1px solid #ffffff14}
+footer{height:55px;border-top:1px solid #ffffff14;color:#cdc7bc;font-size:13px}
+h1{font:400 19px Georgia,'PMingLiU',serif;letter-spacing:.13em;white-space:nowrap}
+small{font:11px Georgia,serif;letter-spacing:.18em;margin-left:1.5em;color:#c2ad89}
+button,a{color:inherit;background:transparent;border:0;font:inherit;text-decoration:none;cursor:pointer;padding:8px;letter-spacing:.05em}
+button:hover,a:hover{color:#e4c598}
+button[aria-pressed=true]{color:#e4c598;box-shadow:inset 0 -1px #c6a56e}
+nav{display:flex;align-items:center;gap:8px}
+main{position:relative;overflow:hidden;touch-action:none;cursor:zoom-in}
+main[data-zoom]{cursor:grab}
+main[data-zoom]:active{cursor:grabbing}
+img{position:absolute;top:0;left:0;transform-origin:0 0;pointer-events:none;user-select:none}
+span{letter-spacing:.08em}
+footer nav{font-size:13px}
+footer button{font-family:'PMingLiU',serif;letter-spacing:.14em}
+footer button i{font:italic 12px Georgia,serif;color:#c2ad89;margin-right:6px}
+@media(max-width:855px){footer>span{display:none}footer{justify-content:center}footer nav{width:min(380px,100%);justify-content:space-between}}
+@media(max-width:365px){footer button i{display:none}h1{letter-spacing:0!important}header{gap:0}}
+@media(max-width:700px){small,.wide{display:none}header{height:54px}h1{font-size:16px}footer{height:46px;font-size:11px}nav{gap:0}button{padding:6px}}
+</style>
+<header><h1>客廳全景 · 午光<small>CANTON ROAD　 /　 HONG KONG</small></h1>
+<nav><button id="fit" aria-pressed="true">全圖</button><button id="pixel" aria-pressed="false">100%</button><a href="Salon.png" download>原圖 ↓</a></nav></header>
+<main tabindex="0" aria-label="點按放大或復原，拖動看細節，鍵盤可用加減或 Esc">
+<img id="photo" width="1920" height="1080" alt="太子唐樓完工客廳的 CG 渲染。從飯廳望向前窗，左側的落地燈和沙發對著右方的電視牆，胡桃木茶几後方是窗下坐凳。" src="Salon.png" draggable="false"></main>
+<footer><span>太子 · 廣東道　 /　 室內設計模擬</span>
+<nav aria-label="放大查看細節">
+<button data-at=".414,.652"><i>01</i>沙發</button>
+<button data-at=".552,.689"><i>02</i>茶几</button>
+<button data-at=".604,.363"><i>03</i>窗景</button>
+<button data-at=".757,.55"><i>04</i>電視牆</button></nav>
+<span>1,920 × 1,080　·　16-bit PNG</span></footer>
+<script>
+const area=document.querySelector('main'),photo=document.getElementById('photo'),fit=document.getElementById('fit'),pixel=document.getElementById('pixel')
+let scale=1,x=0,y=0,base=1,drag=null
+function draw(){
+ const clamp=(p,span)=>span>=0?span/2:Math.min(0,Math.max(span,p))
+ x=clamp(x,area.clientWidth-1920*scale)
+ y=clamp(y,area.clientHeight-1080*scale)
+ photo.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')'
+ area.toggleAttribute('data-zoom',scale>base)
+ fit.setAttribute('aria-pressed',String(scale===base))
+ pixel.setAttribute('aria-pressed',String(Math.abs(scale*devicePixelRatio-1)<.001))
+}
+function reset(){
+ base=Math.min((area.clientWidth-16)/1920,(area.clientHeight-22)/1080)
+ scale=base
+ draw()
+}
+function zoom(s,u=area.clientWidth/2,v=area.clientHeight/2){
+ s=Math.min(4,Math.max(Math.min(base,1/devicePixelRatio),s))
+ x=u-(u-x)*s/scale
+ y=v-(v-y)*s/scale
+ scale=s
+ draw()
+}
+area.onpointerdown=e=>{
+ if(drag||e.button!==0)return
+ area.setPointerCapture(e.pointerId)
+ drag={id:e.pointerId,x,y,u:e.offsetX,v:e.offsetY}
+}
+area.onpointermove=e=>{
+ if(drag?.id!==e.pointerId)return
+ x=drag.x+e.offsetX-drag.u
+ y=drag.y+e.offsetY-drag.v
+ draw()
+}
+area.onpointerup=e=>{
+ if(drag?.id!==e.pointerId)return
+ if(Math.hypot(drag.u-e.offsetX,drag.v-e.offsetY)<5){
+  if(scale!==base)reset()
+  else zoom(1/devicePixelRatio,e.offsetX,e.offsetY)
+ }
+ drag=null
+}
+area.onpointercancel=()=>drag=null
+area.onwheel=e=>{e.preventDefault();zoom(scale*Math.exp(-e.deltaY*.0015),e.offsetX,e.offsetY)}
+fit.onclick=reset
+pixel.onclick=()=>zoom(1/devicePixelRatio)
+for(const b of document.querySelectorAll('[data-at]'))b.onclick=()=>{
+ const [u,v]=b.dataset.at.split(',').map(Number)
+ scale=Math.max(base*1.9,1/devicePixelRatio)
+ x=area.clientWidth/2-u*1920*scale
+ y=area.clientHeight/2-v*1080*scale
+ draw()
+}
+window.onresize=reset
+window.onkeydown=e=>{
+ if(e.key==='Escape')reset()
+ if(['+','='].includes(e.key))zoom(scale*1.4)
+ if(e.key==='-')zoom(scale/1.4)
+}
+reset()
+</script>
+</html>

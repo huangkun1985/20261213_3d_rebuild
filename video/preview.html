@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-HK">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>午光　／　56 秒剪接預覽</title>
+<style>
+@font-face{font-family:HanHK;src:local('Source Han Sans HC VF'),url('cut/SourceHanSansHC-VF.otf') format('opentype');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ebc897;--dim:#c3bcb1;--rule:#fff2}
+body{margin:0;color:#f7f3e9;background:radial-gradient(ellipse at 24% 38%,#38342d,#191917 64%);font:400 15px/1.55 HanHK,sans-serif}
+main{display:grid;grid-template-columns:min(48vw,51svh) minmax(310px,396px);gap:clamp(30px,6vw,100px);justify-content:center;align-items:center;min-height:100svh;padding:4svh 4vw}
+#stage{aspect-ratio:9/16;box-shadow:0 20px 70px #0007;position:relative;cursor:pointer;user-select:none;background:#211f1b}
+canvas{display:block;width:100%;height:100%}#stage:fullscreen{display:grid;place-items:center;background:#000}#stage:fullscreen canvas{max-width:56.25svh;max-height:100svh}
+button,input,a{font:inherit;color:inherit;cursor:pointer;accent-color:var(--gold);letter-spacing:.055em}
+button{border:0;padding:0;background:none}button:hover,a:hover,button.active{color:var(--gold)}
+h1{margin:8px 0 2px;font-weight:500;letter-spacing:.18em;font-size:clamp(40px,4vw,65px)}
+small{font-size:12px;color:var(--gold);letter-spacing:.17em}
+p{margin:0;color:var(--dim);font-size:14px}
+nav{margin:21px 0 16px;border-block:1px solid var(--rule);padding:15px 0 11px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#play{background:#efe6d6;color:#231f19;min-width:80px;padding:7px 12px;font-weight:500}
+#seek{width:100%;margin:14px 0 0}
+output,time{font-variant-numeric:tabular-nums;letter-spacing:.025em}
+#current{color:var(--gold);min-height:22px;font-size:14px}
+#chapters{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;margin:8px 0 17px}
+#chapters button{text-align:left;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}
+time{display:inline-block;font-size:12px;color:var(--dim);margin-right:12px}
+.active time{color:inherit}
+aside{font-size:13px;line-height:1.7;color:var(--dim)}
+aside button,a{color:#eee4d0;text-underline-offset:4px;text-decoration:underline;text-decoration-color:#a99e89}
+footer{margin-top:12px;display:flex;justify-content:space-between;font-size:13px}
+#check{padding:0;width:min(94vw,690px);border:1px solid #766951;background:#23211f;color:#f8edde}#check::backdrop{background:#000b}
+#check header{padding:13px 18px;display:flex;justify-content:space-between}
+#check section{display:flex;align-items:center}#check img,#check canvas{width:50%;height:auto;display:block}
+#check p{padding:12px 18px}
+@media(max-height:760px) and (min-width:761px){#chapters button{padding:4px 0}h1{font-size:38px}nav{margin:12px 0;padding:10px 0 6px}}
+@media(max-width:760px){main{display:block;padding:12px 0 35px}#stage{width:min(100vw,38svh);margin:auto}article{width:min(93vw,440px);margin:14px auto 0}h1{display:none}nav{margin:9px 0 13px}article>p{display:none}#chapters button{font-size:13px}time{margin-right:6px}.row{gap:6px;font-size:14px}}
+</style>
+<main>
+<div id="stage" role="button" aria-label="播放或暫停" tabindex="0"><canvas width="720" height="1280" id="frame"></canvas></div>
+<article>
+<small>太子　廣東道　 /　 剪接預覽</small>
+<h1>午光</h1>
+<p>379 平方呎　 ·　兩房一廳　 ·　ASMR 純音效</p>
+<nav>
+<div class="row"><button id="play" disabled>載入中</button><output id="time">00:00 / 00:56</output><button id="sound">靜音</button><button id="full">全螢幕</button></div>
+<input type="range" min="0" max="56" step="0.01" value="0" id="seek" aria-label="影片進度">
+</nav>
+<div id="current"></div>
+<div id="chapters"></div>
+<aside>浴室淨闊暫估 1.16 米，按原相比例試排。<br>本次僅預覽構圖、字體與節奏，沿用已有畫格。</aside>
+<footer><button id="bath">對照浴室原相</button><button id="kitchen">重看廚具入場</button><a href="compare-68.html">上一版</a></footer>
+</article></main>
+<dialog id="check"><header>浴室　／　原相與調整後預覽<button id="close">關閉　×</button></header>
+<section><img src="../04.webp" alt="浴室原相"><canvas id="mock" width="720" height="960"></canvas></section>
+<p>以後牆、窗框與座廁比例估算。原模型淨闊 1.51 米，這次試排為 1.16 米，暫時保留 2.48 米進深。右圖為舊畫格分層重排，實際尺寸尚未量度。</p></dialog>
+<video id="source" hidden muted playsinline preload="auto" src="Nightfall-clean.mp4"></video>
+<audio id="foley" preload="auto" src="../output/compare/reel.wav"></audio>
+<script src="cut/timeline.js"></script>
+<script src="cut/preview.js"></script>
+</html>

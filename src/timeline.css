@@ -1,0 +1,394 @@
+/* Warm smoked glass over the work surface, with a continuous brass station line. */
+#timeline {
+  position: fixed;
+  bottom: calc(var(--space) + 78px);
+  left: calc((100% + var(--rail)) / 2);
+  transform: translateX(-50%);
+  width: min(1040px, calc(100% - var(--rail) - 164px));
+  z-index: 2;
+  color: #faf6ed;
+  --gold: #efcd95;
+  --step: 8.333333%;
+}
+body.drawer #timeline,
+body.compare #timeline,
+#unfold,
+#workMenu,
+#timeline.folded #deck,
+body.buildingSteps:not(.drawer) #help {
+  display: none;
+}
+#deck,
+#timeline.folded #unfold {
+  background: linear-gradient(115deg, #312720f7, #392e26ee 68%, #28221cf5);
+  border: 1px solid #cab3888a;
+  box-shadow:
+    0 10px 32px #1e100c37,
+    inset 0 1px 0 #fff2;
+  backdrop-filter: blur(15px);
+  border-radius: 8px;
+}
+#timeline.folded {
+  width: auto;
+}
+#timeline.folded #unfold {
+  display: flex;
+  font-size: 13px;
+  padding: 0 16px;
+}
+#unfold span {
+  border-left: 1px solid #bda58075;
+  padding-left: 10px;
+  color: var(--gold);
+}
+#deck {
+  padding: 14px 19px 6px;
+}
+.transport,
+.shuttle,
+.chapter > div {
+  display: flex;
+  align-items: center;
+}
+.transport {
+  gap: 10px;
+  padding: 0 3px;
+}
+#timeline button,
+#timeline select {
+  border-radius: 5px;
+  padding: 0 8px;
+  min-height: 33px;
+}
+#timeline button:hover,
+#timeline select:hover {
+  background: #fcf0d922;
+  color: var(--gold);
+}
+#timeline button:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+#timeline button:focus-visible,
+#timeline input:focus-visible {
+  outline: 2px solid var(--gold);
+}
+#timeline select {
+  border: 1px solid #e6cfa542;
+  background-color: #ffffff09;
+  font:
+    15px Georgia,
+    serif;
+}
+#timeline option {
+  color: #332b20;
+  background: #faf4e8;
+}
+#timeline #playBuild {
+  height: 43px;
+  width: 43px;
+  border-radius: 50%;
+  color: #32241d;
+  background: linear-gradient(130deg, #fff2d4, #d3ae74);
+  box-shadow: 0 0 0 3px #dfc28f23;
+  flex-shrink: 0;
+}
+#playBuild svg {
+  fill: currentColor;
+  stroke-width: 1.4;
+}
+#playBuild[title^='重播'] svg {
+  fill: none;
+}
+#timeline #playBuild:hover {
+  background: #fff3da;
+}
+.chapter {
+  margin: 0 auto 0 7px;
+}
+.chapter > div {
+  gap: 12px;
+}
+.chapter strong {
+  font: 600 18px/1.35 var(--serif);
+  letter-spacing: 0.08em;
+}
+.chapter b {
+  font: 500 13px var(--serif);
+  letter-spacing: 0.09em;
+  color: var(--gold);
+}
+#stepCount {
+  font: italic 15px Georgia;
+  color: var(--gold);
+  padding-right: 14px;
+  border-right: 1px solid #ecd9ba5c;
+}
+#scope {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #e0d8cd;
+  margin-top: 3px;
+}
+#scrub {
+  position: relative;
+  padding-top: 20px;
+  margin-top: 4px;
+}
+.stopList {
+  display: flex;
+}
+#scrub button {
+  position: relative;
+  border-radius: 3px;
+  display: block;
+  min-height: 27px;
+  font-size: 13px;
+  padding: 0;
+  width: var(--step);
+  color: #d1c6b9;
+}
+#scrub button:before {
+  position: absolute;
+  top: -12px;
+  content: '';
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #584b42;
+  border: 1px solid #c9bbaa;
+  pointer-events: none;
+}
+#scrub button.done:before {
+  background: var(--gold);
+}
+#scrub button[aria-current='step'],
+#scrub button:hover {
+  color: var(--gold);
+  font-weight: 700;
+}
+#scrub button[aria-current='step']:before {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+#timeline #progress {
+  appearance: none;
+  position: absolute;
+  left: 4.16666%;
+  top: 0;
+  z-index: 1;
+  width: 91.66667%;
+  height: 22px;
+  cursor: ew-resize;
+  background: linear-gradient(to right, var(--gold) var(--filled), #c4b39963 var(--filled)) center / 100% 2px
+    no-repeat;
+  margin: 0;
+  padding: 0;
+  touch-action: none;
+}
+#progress::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #493728;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--gold);
+}
+#progress::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #493728;
+  background: var(--gold);
+  border-radius: 50%;
+}
+body.inside.buildingSteps:not(.drawer) #joy {
+  bottom: var(--space);
+}
+@media (max-width: 1050px) {
+  #timeline {
+    width: calc(100% - var(--rail) - 48px);
+  }
+  body.buildingSteps:not(.drawer) #zooms {
+    bottom: 238px;
+  }
+  #scope {
+    max-width: 324px;
+  }
+}
+@media (max-width: 900px), (max-height: 650px) {
+  #deck {
+    padding: 10px 7px 5px;
+  }
+  #timeline {
+    width: calc(100% - var(--rail) - 22px);
+    bottom: 85px;
+  }
+  .transport {
+    gap: 4px;
+  }
+  .chapter {
+    display: none;
+  }
+  #timeline #workMenu {
+    display: block;
+    font: 600 14px var(--serif);
+    margin-right: auto;
+    max-width: 46%;
+  }
+  #timeline #playBuild {
+    width: 34px;
+    height: 34px;
+  }
+  #scrub button {
+    font-size: 11px;
+  }
+  #timeline button,
+  #timeline select {
+    padding: 0 5px;
+  }
+  #timeline svg {
+    width: 16px;
+    height: 16px;
+  }
+  #timeline select {
+    font-size: 13px;
+  }
+  body.inside.buildingSteps:not(.drawer) #joy,
+  body.buildingSteps:not(.drawer) #zooms {
+    bottom: 194px;
+  }
+}
+@media (max-width: 700px) {
+  #timeline {
+    bottom: 82px;
+  }
+  #scrub button {
+    font-size: 10px;
+    letter-spacing: -0.07em;
+  }
+  #scrub button:nth-child(8) {
+    font-size: 0;
+  }
+  #scrub button:nth-child(8):after {
+    content: '木地';
+    font-size: 10px;
+  }
+  #timeline #workMenu {
+    font-size: 12px;
+    max-width: 43%;
+  }
+}
+@media (max-width: 360px) {
+  #timeline .shuttle {
+    display: none;
+  }
+}
+@media (max-height: 570px) {
+  #timeline {
+    bottom: 67px;
+    width: min(630px, calc(100% - 180px));
+  }
+  #timeline #deck {
+    padding: 6px;
+  }
+  #timeline #scrub {
+    padding-top: 16px;
+    margin-top: 0;
+  }
+  #timeline #progress {
+    top: -4px;
+  }
+  body.inside.buildingSteps:not(.drawer) #joy,
+  body.buildingSteps:not(.drawer) #zooms {
+    bottom: 69px;
+  }
+}
+@media (max-width: 620px) and (max-height: 570px) {
+  #timeline .shuttle {
+    display: none;
+  }
+  #scrub button {
+    font-size: 0;
+  }
+  #scrub button:nth-child(8):after {
+    display: none;
+  }
+  #scrub {
+    height: 14px;
+    overflow: hidden;
+  }
+}
+
+#timeline #director,
+#timeline #rehearse {
+  font-size: 12px;
+  border: 1px solid #c1a57561;
+  gap: 5px;
+}
+#timeline #director[aria-pressed='true'] {
+  background: #dcc195;
+  color: #32251f;
+}
+#timeline #director svg,
+#timeline #rehearse svg {
+  width: 16px;
+}
+body:not(.drawer) #toast {
+  bottom: 156px;
+}
+body.buildingSteps:not(.drawer) #toast {
+  bottom: 235px;
+}
+@media (max-width: 1280px) {
+  #director span,
+  #rehearse span {
+    display: none;
+  }
+}
+@media (max-width: 1140px) {
+  #timeline .transport {
+    gap: 5px;
+  }
+  #timeline .chapter {
+    max-width: 285px;
+  }
+  #timeline .shuttle {
+    display: none;
+  }
+}
+@media (max-width: 900px), (max-height: 650px) {
+  #timeline .shuttle {
+    display: flex;
+  }
+  #timeline .transport {
+    gap: 3px;
+  }
+  body.buildingSteps:not(.drawer) #toast {
+    bottom: 195px;
+  }
+}
+@media (max-width: 485px) {
+  #timeline .shuttle {
+    display: none;
+  }
+  #timeline #workMenu {
+    max-width: 40%;
+  }
+  #timeline #rehearse,
+  #timeline #director {
+    padding: 0 6px;
+  }
+}
+@media (max-height: 570px) and (max-width: 650px) {
+  #timeline .shuttle {
+    display: none;
+  }
+}
+@media (max-height: 570px) and (max-width: 530px) {
+  #timeline {
+    width: calc(100% - 24px);
+  }
+}

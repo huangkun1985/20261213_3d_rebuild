@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-HK">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>太子唐樓  ·  室內影像集</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3efe6;color:#392b22;font:15px/1.6 "Microsoft JhengHei",sans-serif}
+main{max-width:1700px;margin:auto;padding:3.4vw 5.8vw 6vw}
+header,footer,figcaption,nav{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding-bottom:21px;margin-bottom:26px;border-bottom:1px solid #a68f74;align-items:flex-end}
+h1,h2{font-family:Georgia,"PMingLiU",serif;margin:0}h1{font-size:clamp(26px,3vw,50px);line-height:1.2;font-weight:500;letter-spacing:.1em}
+em,small,.num{color:#855b36;font:italic 18px Georgia,serif;letter-spacing:.045em}
+em{display:block;margin-bottom:9px}
+.meta{text-align:right;color:#76614c;font-size:13px;letter-spacing:.08em}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 1.9vw}
+figure{margin:0;min-width:0}
+figure img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#dbd5c7}
+figure button{display:block;width:100%;padding:0;cursor:zoom-in;box-shadow:0 5px 18px #34231819;transition:transform .24s}
+figure button:hover{transform:translateY(-3px)}
+a,button{font:inherit;text-decoration:none;cursor:pointer;color:inherit;border:none;background:none}
+a{border-bottom:1px solid #bdab96;font-size:13px}
+a:hover{color:#a06434;border-color:currentColor}
+figcaption{margin-top:14px;font-weight:500;letter-spacing:.07em}
+.num{margin-right:11px}
+footer{border-top:1px solid #ab977b;margin-top:3vw;padding:18px 0;font-size:13px;color:#765f4e}
+dialog{background:#211e1b;color:#fbf4e4;border:0;width:100%;height:100%;max-width:none;max-height:none;padding:0}
+dialog[open]{display:grid;grid-template-rows:1fr auto}
+dialog nav{padding:12px 3vw;background:#332a21;gap:8px}dialog nav button{padding:7px 14px;border:1px solid #ad977268}
+#frame{min-height:0;overflow:auto;display:flex;align-items:flex-start;justify-content:flex-start}
+#frame img{flex:none;height:100%;width:100%;object-fit:contain;cursor:zoom-in}
+#frame.full img{width:auto;height:auto;max-width:none;max-height:none;cursor:zoom-out}
+#name{margin-right:auto}body:has(dialog[open]){overflow:hidden}
+@media(max-width:850px){section{grid-template-columns:repeat(2,1fr)}.meta{font-size:11px}nav{font-size:13px}}
+@media(max-width:580px){header,footer{align-items:start;flex-direction:column}.meta{text-align:left}section{grid-template-columns:1fr}main{padding:30px 6vw}dialog nav button{padding:5px}#name{font-size:11px}nav{gap:3px!important}nav a{display:none}}
+</style>
+<main>
+<header><div><em>Prince Edward &nbsp; / &nbsp; Hong Kong</em><h1>太子唐樓</h1></div>
+<div class="meta">廣東道 1168–1174 號　 ·　 室內模型渲染<br>3072 × 4096　 /　 16-bit PNG　 /　 07</div></header>
+<section id="grid"></section>
+<footer><span>按相片放大，左右方向鍵換圖。圖像由模型渲染，未有相片的間隔及設備屬推算。</span><a href="../index.html">進入互動模型 ↗</a></footer>
+</main>
+<dialog id="viewer"><div id="frame"><img alt="" id="large"></div>
+<nav><span id="name"></span><button id="prev" aria-label="上一張">←</button><button id="next" aria-label="下一張">→</button>
+<button id="size">100%</button><a id="save" download>下載原圖</a><button id="quit">關閉</button></nav></dialog>
+<script>
+const files=['01-living','02-entrance','03-bedroom','04-bathroom','05-kitchen','06-window','07-fold']
+const names=['客廳望窗','客廳望入口','睡房 A · 側窗','浴室','廚房','睡房 B · 前窗','浴室雙摺門']
+let index=0
+const $=id=>document.getElementById(id)
+const frame=$('frame'),large=$('large'),viewer=$('viewer')
+files.forEach((file,i)=>{
+const figure=document.createElement('figure')
+figure.innerHTML='<button><img alt="'+names[i]+'" loading="lazy" decoding="async" src="'+file+'.webp"></button><figcaption><span><span class="num">0'+(i+1)+'</span>'+names[i]+'</span><a href="'+file+'.png" download>下載原圖 ↓</a></figcaption>'
+figure.querySelector('button').onclick=()=>show(i)
+$('grid').append(figure)
+})
+function show(i){
+ index=(i+files.length)%files.length
+ if(!viewer.open)viewer.showModal()
+ frame.scrollTo(0,0)
+ frame.classList.remove('full')
+ $('size').textContent='100%'
+ large.alt=names[index]
+ $('name').textContent='0'+(index+1)+'　'+large.alt
+ large.src=$('save').href=files[index]+'.png'
+}
+function zoom(e){
+ const rect=large.getBoundingClientRect(),ratio=Math.min(rect.width/3072,rect.height/4096)
+ const x=e.target===large?e.offsetX:rect.width/2,y=e.target===large?e.offsetY:rect.height/2
+ const full=frame.classList.toggle('full')
+ $('size').textContent=full?'全圖':'100%'
+ if(full)frame.scrollTo((x-(rect.width-ratio*3072)/2)/ratio-frame.clientWidth/2,(y-(rect.height-ratio*4096)/2)/ratio-frame.clientHeight/2)
+}
+large.onclick=$('size').onclick=zoom
+$('prev').onclick=()=>show(index-1)
+$('next').onclick=()=>show(index+1)
+$('quit').onclick=()=>viewer.close()
+viewer.onkeydown=e=>{if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1)}
+</script>
+</html>

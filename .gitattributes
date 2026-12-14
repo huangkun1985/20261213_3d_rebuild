@@ -1,0 +1,11 @@
+* text=auto
+*.bin binary
+*.npy binary
+*.npz binary
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text
+renders/*.png filter=lfs diff=lfs merge=lfs -text
+output/studio/Canton-Road.png filter=lfs diff=lfs merge=lfs -text
+video/*.mp4 filter=lfs diff=lfs merge=lfs -text
+video/Noon-ASMR-1080p.mp4 -filter -diff -merge -text
+stills/studio/surfaces/*.jpg filter=lfs diff=lfs merge=lfs -text

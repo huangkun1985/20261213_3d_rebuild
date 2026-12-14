@@ -1,0 +1,372 @@
+import { chromium } from 'playwright'
+import { strict as assert } from 'node:assert'
+import { mkdirSync } from 'node:fs'
+const dest = 'output/playwright/'
+mkdirSync(dest, { recursive: true })
+const browser = await chromium.launch({ channel: 'chrome', headless: true })
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+  const errors = [],
+    outside = []
+  page.on('pageerror', (e) => errors.push(String(e)))
+  page.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text().slice(0, 150))
+  })
+  page.on('request', (r) => {
+    if (r.url().startsWith('http')) outside.push(r.url())
+  })
+  page.setDefaultTimeout(35000)
+  await page.addInitScript(() => {
+    // Monitor the actual post-compressor mix, not system playback or a microphone.
+    const connect = AudioNode.prototype.connect,
+      decode = AudioContext.prototype.decodeAudioData
+    window.decoded = 0
+    AudioContext.prototype.decodeAudioData = function (...args) {
+      const buffer = decode.apply(this, args)
+      buffer.then(
+        () => window.decoded++,
+        () => {},
+      )
+      return buffer
+    }
+    AudioNode.prototype.connect = function (...args) {
+      if (this instanceof DynamicsCompressorNode && args[0] === this.context.destination) {
+        const meter = this.context.createAnalyser()
+        meter.fftSize = 8192
+        connect.call(this, meter)
+        const samples = new Float32Array(meter.fftSize)
+        window.rms = () => {
+          meter.getFloatTimeDomainData(samples)
+          return Math.sqrt(samples.reduce((x, y) => x + y * y, 0) / samples.length)
+        }
+      }
+      return connect.apply(this, args)
+    }
+  })
+  const elem = (k) => page.locator('[data-a="' + k + '"]').first()
+  const click = (k) => elem(k).click()
+  const snap = async (n) => {
+    await page.waitForTimeout(320)
+    await page.screenshot({ path: dest + n + '.png' })
+  }
+  const check = async (k, value) =>
+    assert.ok(
+      (await elem(k).innerText()).includes(value),
+      k + ' expected ' + value + ' got ' + (await elem(k).innerText()),
+    )
+  await page.goto(new URL('index.html', import.meta.url).href)
+  await page.locator('#loading').waitFor({ state: 'detached' })
+  await page.click('#collapseBuild')
+  await click('iso')
+  await snap('overview')
+  await click('settings')
+  console.log(await page.locator('#geometry').innerText())
+  await click('quality:3')
+  await click('close')
+  await click('photo')
+  for (let i = 0; i < 4; i++) {
+    await click('pic:' + i)
+    await page.mouse.move(5, 5)
+    await snap('compare0' + (i + 1))
+    const rect = await page.locator('#view').boundingBox()
+    const original = await page.locator('#refFrame').boundingBox()
+    assert.ok(
+      Math.abs(rect.width / original.height - 0.75) < 0.003 && Math.abs(rect.width - original.width) < 1,
+    )
+    await page.locator('[data-range=overlay]').fill('47')
+    assert.equal(await page.locator('#modelFrame img').evaluate((n) => n.style.opacity), '0.47')
+  }
+  await click('close')
+  await click('iso')
+  await click('settings')
+  await click('quality:2')
+  await click('close')
+  await click('walk')
+  await snap('living')
+  await page.keyboard.down('w')
+  await page.waitForTimeout(730)
+  await page.keyboard.up('w')
+  const marker = () =>
+    page
+      .locator('#mini svg path')
+      .getAttribute('transform')
+      .then((v) =>
+        v
+          .match(/translate\(([^ ]+) ([^)]+)\)/)
+          .slice(1)
+          .map(Number),
+      )
+  const position = await marker()
+  assert.ok(position[1] < 4.58, 'walk failed')
+  await click('iso')
+  await click('room:4')
+  await click('control')
+  await click('foldView')
+  await page.locator('[data-range=door4]').fill('60')
+  await check('dev:door4', '60%')
+  await page.waitForTimeout(720)
+  await snap('fold-hinge')
+  await click('dev:door4')
+  await page.waitForTimeout(800)
+  await check('dev:door4', '已關')
+  await page.locator('#panel [data-a="room:4"]').click()
+  await page.keyboard.down('w')
+  await page.waitForTimeout(530)
+  await page.keyboard.up('w')
+  assert.ok((await marker())[0] < 2.44, 'closed folding door should block passage')
+  await click('control')
+  await click('select:4')
+  await click('dev:door4')
+  await click('close')
+  await page.waitForTimeout(1000)
+  await page.keyboard.down('w')
+  await page.waitForTimeout(700)
+  await page.keyboard.up('w')
+  const pos = await marker()
+  console.log('Crossing bathroom threshold', pos)
+  assert.ok(pos[0] > 2.54, 'bath doorway blocks player')
+  await click('iso')
+  await click('room:3')
+  await page.keyboard.down('d')
+  await page.waitForTimeout(810)
+  await page.keyboard.up('d')
+  const kitchen = await marker()
+  console.log('Crossing kitchen threshold', kitchen)
+  assert.ok(kitchen[0] < 1.32, 'kitchen doorway blocks player')
+  await click('iso')
+  await click('plan')
+  await snap('floorplan')
+  await click('room:1')
+  await snap('room-b')
+  await click('control')
+  await click('dev:light1')
+  await check('dev:light1', '已開')
+  await click('dev:light1')
+  await click('dev:win1_0')
+  await check('dev:win1_0', '已開')
+  await click('dev:ac1')
+  await click('speed:ac1:2')
+  await page.waitForTimeout(1000)
+  assert.equal(await page.evaluate(() => window.decoded), 11)
+  const running = await page.evaluate(() => window.rms())
+  await click('sound')
+  await page.waitForTimeout(530)
+  const quiet = await page.evaluate(() => window.rms())
+  assert.ok(running > 0.0001 && quiet < 0.00001, 'AC sound and mute')
+  await click('sound')
+  console.log('MP3s decoded: 11, AC RMS', running, 'muted', quiet)
+  await click('close')
+  await page.keyboard.down('a')
+  await page.waitForTimeout(640)
+  await page.keyboard.up('a')
+  console.log('Leaving bedroom B', await marker())
+  assert.ok((await marker())[0] < 2.38, 'bed B doorway')
+  await page.selectOption('#mini select', '2')
+  await snap('room-a')
+  await page.selectOption('#mini select', '4')
+  await page.waitForTimeout(450)
+  // Hit test the actual tap mesh, with small adjustments for AA and OS scaling.
+  let found = false
+  for (const [x, y] of [
+    [1077, 576],
+    [1091, 595],
+    [1091, 575],
+    [1065, 580],
+    [1092, 607],
+  ]) {
+    await page.mouse.move(x, y)
+    await page.waitForTimeout(115)
+    const target = await page.locator('#hover').innerText()
+    if (/水龍頭|龍頭|洗手盆/.test(target)) {
+      await page.mouse.click(x, y)
+      found = true
+      break
+    }
+  }
+  assert.ok(found, 'tap mesh must be clickable')
+  await click('control')
+  await check('dev:tap4', '80%')
+  await click('dev:heater')
+  await check('dev:tap4', '暖水')
+  await click('dev:fan')
+  await click('dev:toilet')
+  await check('dev:toilet', '沖水中')
+  await click('close')
+  await snap('water')
+  await click('feeds')
+  await page.selectOption('#trace', 'tap4')
+  await click('preview')
+  await page.mouse.move(1, 1)
+  assert.ok(await elem('walk').evaluate((b) => b.classList.contains('active')))
+  const beforeFlow = await marker()
+  await click('close')
+  await page.mouse.move(3, 3)
+  await snap('walk-with-flow')
+  assert.ok(await page.locator('#flowBadge').isVisible())
+  assert.deepEqual(await marker(), beforeFlow, 'open network must not teleport the player')
+  await click('feeds')
+  assert.equal(await page.locator('#trace').inputValue(), 'tap4')
+  await snap('water-trace')
+  const capture = () => page.screenshot({ clip: { x: 270, y: 95, width: 717, height: 635 } })
+  const deltaPixels = async (a, b) =>
+    page.evaluate(
+      async ([p, q]) => {
+        const decode = async (src) => {
+          const img = new Image()
+          img.src = 'data:image/png;base64,' + src
+          await img.decode()
+          const canvas = document.createElement('canvas')
+          canvas.width = img.width
+          canvas.height = img.height
+          const ctx = canvas.getContext('2d')
+          ctx.drawImage(img, 0, 0)
+          return ctx.getImageData(0, 0, img.width, img.height).data
+        }
+        const a = await decode(p),
+          b = await decode(q)
+        let changed = 0
+        for (let i = 0; i < a.length; i += 4)
+          if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 70)
+            changed++
+        return changed
+      },
+      [a.toString('base64'), b.toString('base64')],
+    )
+  const flowing = await capture()
+  await page.waitForTimeout(430)
+  const wetDelta = await deltaPixels(flowing, await capture())
+  console.log('Moving water', wetDelta)
+  assert.ok(wetDelta > 50, 'water arrows must move')
+  await click('feed:water')
+  await check('dev:tap4', '停水')
+  await click('preview')
+  await click('close')
+  await click('dismissFlow')
+  assert.ok(!(await page.locator('#flowBadge').isVisible()))
+  await click('control')
+  await click('select:4')
+  await check('dev:tap4', '停水')
+  await click('select:3')
+  await click('dev:kettle')
+  await check('dev:kettle', '已開')
+  await click('dev:kplug')
+  await check('dev:kettle', '未插電')
+  await click('dev:kplug')
+  await click('dev:plug3_6.79_1.149')
+  await check('dev:kettle', '未供電')
+  await click('clear')
+  await page.locator('#panel [data-a="room:3"]').click()
+  await snap('pantry')
+  await click('night')
+  await click('control')
+  await click('dev:light3')
+  await check('dev:light3', '已開')
+  await click('close')
+  await snap('night')
+  await click('day')
+  await click('iso')
+  await click('feeds')
+  await page.mouse.move(1, 1)
+  await snap('systems')
+  await page.selectOption('#trace', 'light0')
+  const power = await capture()
+  await page.waitForTimeout(410)
+  const powerDelta = await deltaPixels(power, await capture())
+  console.log('Moving electricity', powerDelta)
+  assert.ok(powerDelta > 50, 'electric arrows must move')
+  await click('feed:main')
+  await page.waitForTimeout(490)
+  const still = await capture()
+  await page.waitForTimeout(410)
+  const idleDelta = await deltaPixels(still, await capture())
+  console.log('Cut power', idleDelta)
+  assert.ok(idleDelta < powerDelta * 0.08, 'isolated power flow should stop')
+  await click('feed:main')
+  await click('close')
+  await click('section')
+  await click('axis:x')
+  await snap('section')
+  await click('uncut')
+  await click('close')
+  await click('plan')
+  await click('measure')
+  await page.mouse.click(490, 333)
+  await page.mouse.click(732, 420)
+  assert.match(await page.locator('#panel').innerText(), /約 \d/)
+  await click('close')
+  await click('fly')
+  await page.keyboard.down('e')
+  await page.waitForTimeout(160)
+  await page.keyboard.up('e')
+  await click('walk')
+  await click('settings')
+  await click('sound')
+  await click('sound')
+  for (let q of [0, 1, 2, 3, -1]) await click('quality:' + q)
+  await click('close')
+  await click('iso')
+  await click('room:0')
+  await click('control')
+  await click('select:5')
+  await check('dev:door5', '已開')
+  await click('close')
+  await page.selectOption('#mini select', '玄關')
+  await page.waitForTimeout(400)
+  await page.keyboard.down('s')
+  await page.waitForTimeout(680)
+  await page.keyboard.up('s')
+  console.log('Entering landing', await marker())
+  assert.ok((await marker())[1] > 6.99)
+  await snap('entry')
+  await click('iso')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await snap('mobile')
+  const minus = await elem('out').boundingBox()
+  const toolbar = await page.locator('#modes').boundingBox()
+  assert.ok(minus.y + minus.height <= toolbar.y, 'zoom must clear toolbar')
+  await click('photo')
+  await click('pic:2')
+  await snap('mobilephoto')
+  await click('close')
+  await click('iso')
+  await click('plan')
+  await snap('mobileplan')
+  await click('room:4')
+  await click('control')
+  await snap('mobilepanel')
+  await click('close')
+  await click('iso')
+  await click('feeds')
+  await snap('mobilenetwork')
+  await click('walk')
+  assert.ok(await page.locator('#flowBadge').isVisible())
+  await page.selectOption('#mini select', '4')
+  await snap('mobile-walk-flow')
+  await click('feeds')
+  await click('close')
+  await click('iso')
+  await page.setViewportSize({ width: 2160, height: 988 })
+  await click('settings')
+  await click('quality:3')
+  await click('close')
+  await click('photo')
+  await click('pic:1')
+  await page.mouse.move(3, 3)
+  await snap('wide02')
+  await click('pic:2')
+  await snap('wide03')
+  await click('close')
+  await click('iso')
+  await click('feeds')
+  await page.selectOption('#trace', 'kettle')
+  await check('dev:kettle', '已關')
+  await click('dev:kettle')
+  await check('dev:kettle', '已開')
+  await click('feed:socket')
+  await check('dev:kettle', '未供電')
+  console.log('External requests', outside, 'Web errors', errors)
+  assert.equal(errors.length + outside.length, 0)
+  console.log('Interaction and offline launch checks passed')
+} finally {
+  await browser.close()
+}
